@@ -39,3 +39,5 @@ The Hunter timer & checklist library includes individual mask checkboxes on ever
 ## Clock corrections
 
 Clock settings includes −1 / +1 game-minute nudges for a fixed offset. Correct drift estimates the day length from the previous sync and a new manually observed game time; wait at least two real minutes (about five recommended) in the same server session. Short, stale, backwards or implausible samples are rejected. The nonuniform hour model remains an estimate. Normal Sync resets the reference time and uses the displayed day length. Visibility/focus refreshes recalculate from elapsed wall time.
+
+Hunter cards turn grey when a synced clock places their active step outside its time window. The unavailable label and opening countdown remain visible, and the cards update automatically when windows open or close. Any-time preparation steps, unknown timing and unsynced clocks are not treated as time-blocked. Collection checkboxes and Track hunt remain usable.
