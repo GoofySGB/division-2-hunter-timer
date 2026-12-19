@@ -47,3 +47,5 @@ The library automatically groups available, prerequisite-ready current steps fir
 ## Mask thumbnails and Freedom
 
 Each Hunter card includes small, labeled thumbnails for all masks in its encounter, with compact previews in the tracked panel. The Freedom Mask is included in Lower Manhattan as an any-time Kelso Stranded Tanker manhunt reward; it is not presented as a timed open-world spawn. Existing progress remains intact; Freedom starts unchecked. Mask renders from [SHD Intel](https://shd.gg/d2/skins/masks?rarity=uncommon), game artwork © Ubisoft. Source image URLs are recorded in assets/masks/sources.json.
+
+Mask placement: card thumbnails sit beside the name/location in the card summary. The tracked panel shows a larger preview to the right of OPEN or its countdown. Multi-mask previews scroll vertically in the tracked panel to keep the activation steps reachable.
