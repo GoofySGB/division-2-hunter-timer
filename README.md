@@ -8,7 +8,7 @@ Uses iKia87's measured nonuniform game hours, scaled to a configurable 72-minute
 
 Availability refers to the selected **step**, not automatic Hunter spawning. Midnight-wrapping and narrow windows are supported. Night is shown from 21:00–06:00; most night Hunter steps use a conservative 21:00–05:00 planning interval. Conflicting sources and unconfirmed Phoenix timing are called out. Custom overrides apply to individual steps. Sound/notifications require browser permission and an awake device; background scheduling is not guaranteed.
 
-Content covers 30 open-world encounters / 39 masks in Washington D.C., Lower Manhattan, Brooklyn and Central Park, including Warlords encounters that physically take place in D.C. It does not claim to list every mission, event or store mask. The curated locations are written landmarks and travel references, not invented map pins. Source links are stored in data.js and available in each hunt's location details.
+Content covers 30 open-world encounters / 40 masks in Washington D.C., Lower Manhattan, Brooklyn and Central Park, including Warlords encounters that physically take place in D.C. It does not claim to list every mission, event or store mask. The curated locations are written landmarks and travel references, not invented map pins. Source links are stored in data.js and available in each hunt's location details.
 
 ## Local use
 
@@ -43,3 +43,7 @@ Clock settings includes −1 / +1 game-minute nudges for a fixed offset. Correct
 Hunter cards turn grey when a synced clock places their active step outside its time window. The unavailable label and opening countdown remain visible, and the cards update automatically when windows open or close. Any-time preparation steps, unknown timing and unsynced clocks are not treated as time-blocked. Collection checkboxes and Track hunt remain usable.
 
 The library automatically groups available, prerequisite-ready current steps first, unavailable or unverified steps next, and collected encounters last. Original order is preserved within each group. Existing map, search and availability filters still apply. The one-second clock refresh detects order changes at time-window boundaries.
+
+## Mask thumbnails and Freedom
+
+Each Hunter card includes small, labeled thumbnails for all masks in its encounter, with compact previews in the tracked panel. The Freedom Mask is included in Lower Manhattan as an any-time Kelso Stranded Tanker manhunt reward; it is not presented as a timed open-world spawn. Existing progress remains intact; Freedom starts unchecked. Mask renders from [SHD Intel](https://shd.gg/d2/skins/masks?rarity=uncommon), game artwork © Ubisoft. Source image URLs are recorded in assets/masks/sources.json.

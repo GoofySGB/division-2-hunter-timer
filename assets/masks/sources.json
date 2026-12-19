@@ -1,0 +1,202 @@
+[
+  {
+    "mask": "Angel",
+    "source": "https://cdn.shd.gg/items/renders/skins/player_mask_huntermask_23-de5c799078fa.webp",
+    "file": "assets/masks/angel.webp"
+  },
+  {
+    "mask": "Blacksmith",
+    "source": "https://cdn.shd.gg/items/renders/skins/player_mask_huntermask_dru_d-7f36cbf45765.webp",
+    "file": "assets/masks/blacksmith.webp"
+  },
+  {
+    "mask": "Camo",
+    "source": "https://cdn.shd.gg/items/renders/skins/player_mask_huntermask_20-29735b239da8.webp",
+    "file": "assets/masks/camo.webp"
+  },
+  {
+    "mask": "Carbon",
+    "source": "https://cdn.shd.gg/items/renders/skins/player_mask_huntermask_19-6f2cb9646df7.webp",
+    "file": "assets/masks/carbon.webp"
+  },
+  {
+    "mask": "Cipher",
+    "source": "https://cdn.shd.gg/items/renders/skins/player_mask_huntermask_vir_c-ee92d6295518.webp",
+    "file": "assets/masks/cipher.webp"
+  },
+  {
+    "mask": "Conqueror",
+    "source": "https://cdn.shd.gg/items/renders/skins/player_mask_huntermask_vir_e-71fe36e786d0.webp",
+    "file": "assets/masks/conqueror.webp"
+  },
+  {
+    "mask": "Craquelure",
+    "source": "https://cdn.shd.gg/items/renders/skins/player_mask_huntermask_dru_a-c3d7373372c8.webp",
+    "file": "assets/masks/craquelure.webp"
+  },
+  {
+    "mask": "Craver",
+    "source": "https://cdn.shd.gg/items/renders/skins/player_mask_huntermask_vir_f-fbac50ab6a4b.webp",
+    "file": "assets/masks/craver.webp"
+  },
+  {
+    "mask": "Crimson",
+    "source": "https://cdn.shd.gg/items/renders/skins/player_mask_huntermask_02-5c6416359ecc.webp",
+    "file": "assets/masks/crimson.webp"
+  },
+  {
+    "mask": "Cross",
+    "source": "https://cdn.shd.gg/items/renders/skins/player_mask_huntermask_11-d375c089bd4c.webp",
+    "file": "assets/masks/cross.webp"
+  },
+  {
+    "mask": "Death",
+    "source": "https://cdn.shd.gg/items/renders/skins/player_mask_huntermask_10-02c8178329be.webp",
+    "file": "assets/masks/death.webp"
+  },
+  {
+    "mask": "Demon",
+    "source": "https://cdn.shd.gg/items/renders/skins/player_mask_huntermask_01-449736d50a92.webp",
+    "file": "assets/masks/demon.webp"
+  },
+  {
+    "mask": "Diamond",
+    "source": "https://cdn.shd.gg/items/renders/skins/player_mask_huntermask_12-20ca54a22126.webp",
+    "file": "assets/masks/diamond.webp"
+  },
+  {
+    "mask": "Divide",
+    "source": "https://cdn.shd.gg/items/renders/skins/player_mask_huntermask_17-a26e4e102e33.webp",
+    "file": "assets/masks/divide.webp"
+  },
+  {
+    "mask": "Drama",
+    "source": "https://cdn.shd.gg/items/renders/skins/player_mask_huntermask_24-1fa8254e55ce.webp",
+    "file": "assets/masks/drama.webp"
+  },
+  {
+    "mask": "Drip",
+    "source": "https://cdn.shd.gg/items/renders/skins/player_mask_huntermask_18-f7e9f7aff194.webp",
+    "file": "assets/masks/drip.webp"
+  },
+  {
+    "mask": "Ghost",
+    "source": "https://cdn.shd.gg/items/renders/skins/player_mask_huntermask_05-089c12ad6372.webp",
+    "file": "assets/masks/ghost.webp"
+  },
+  {
+    "mask": "Ghoul",
+    "source": "https://cdn.shd.gg/items/renders/skins/player_mask_huntermask_03-093f19555bbd.webp",
+    "file": "assets/masks/ghoul.webp"
+  },
+  {
+    "mask": "Lucky",
+    "source": "https://cdn.shd.gg/items/renders/skins/player_mask_huntermask_15-b8eeb076e4bd.webp",
+    "file": "assets/masks/lucky.webp"
+  },
+  {
+    "mask": "Lumen",
+    "source": "https://cdn.shd.gg/items/renders/skins/player_mask_huntermask_vir_a-141ae45aee4b.webp",
+    "file": "assets/masks/lumen.webp"
+  },
+  {
+    "mask": "Merry",
+    "source": "https://cdn.shd.gg/items/renders/skins/player_mask_huntermask_vir_g-cda6f1c2e89a.webp",
+    "file": "assets/masks/merry.webp"
+  },
+  {
+    "mask": "Midas",
+    "source": "https://cdn.shd.gg/items/renders/skins/player_mask_huntermask_07-e62ec5ec5a76.webp",
+    "file": "assets/masks/midas.webp"
+  },
+  {
+    "mask": "Murder",
+    "source": "https://cdn.shd.gg/items/renders/skins/player_mask_huntermask_dru_g-3143352dbc79.webp",
+    "file": "assets/masks/murder.webp"
+  },
+  {
+    "mask": "Necronos",
+    "source": "https://cdn.shd.gg/items/renders/skins/player_mask_huntermask_vir_h-22cb36e984bd.webp",
+    "file": "assets/masks/necronos.webp"
+  },
+  {
+    "mask": "Neurotic",
+    "source": "https://cdn.shd.gg/items/renders/skins/player_mask_huntermask_16-ff48c4a27247.webp",
+    "file": "assets/masks/neurotic.webp"
+  },
+  {
+    "mask": "Paranoid",
+    "source": "https://cdn.shd.gg/items/renders/skins/player_mask_huntermask_14-e44d96f6977d.webp",
+    "file": "assets/masks/paranoid.webp"
+  },
+  {
+    "mask": "Phoenix",
+    "source": "https://cdn.shd.gg/items/renders/skins/player_mask_huntermask_vir_i-8f8590138fc7.webp",
+    "file": "assets/masks/phoenix.webp"
+  },
+  {
+    "mask": "Psycho",
+    "source": "https://cdn.shd.gg/items/renders/skins/player_mask_huntermask_21-3e83585fb317.webp",
+    "file": "assets/masks/psycho.webp"
+  },
+  {
+    "mask": "Redtail",
+    "source": "https://cdn.shd.gg/items/renders/skins/player_mask_huntermask_vir_b-03050690a03c.webp",
+    "file": "assets/masks/redtail.webp"
+  },
+  {
+    "mask": "Piercing Gaze",
+    "source": "https://cdn.shd.gg/items/renders/skins/player_mask_huntermask_dru_b-3fbe9a9c7e59.webp",
+    "file": "assets/masks/piercing-gaze.webp"
+  },
+  {
+    "mask": "Phantom",
+    "source": "https://cdn.shd.gg/items/renders/skins/player_mask_huntermask_09-3825280a3ac9.webp",
+    "file": "assets/masks/phantom.webp"
+  },
+  {
+    "mask": "Revenant",
+    "source": "https://cdn.shd.gg/items/renders/skins/player_mask_huntermask_08-d5d95c11fb1f.webp",
+    "file": "assets/masks/revenant.webp"
+  },
+  {
+    "mask": "Wraith",
+    "source": "https://cdn.shd.gg/items/renders/skins/player_mask_huntermask_04-6fb16296b125.webp",
+    "file": "assets/masks/wraith.webp"
+  },
+  {
+    "mask": "Specter",
+    "source": "https://cdn.shd.gg/items/renders/skins/player_mask_huntermask_06-62347398e52f.webp",
+    "file": "assets/masks/specter.webp"
+  },
+  {
+    "mask": "Tracker",
+    "source": "https://cdn.shd.gg/items/renders/skins/player_mask_huntermask_vir_d-54bca182981d.webp",
+    "file": "assets/masks/tracker.webp"
+  },
+  {
+    "mask": "Trip",
+    "source": "https://cdn.shd.gg/items/renders/skins/player_mask_huntermask_22-f45862bec0d5.webp",
+    "file": "assets/masks/trip.webp"
+  },
+  {
+    "mask": "Weirdo",
+    "source": "https://cdn.shd.gg/items/renders/skins/player_mask_huntermask_25-8290bcd10b25.webp",
+    "file": "assets/masks/weirdo.webp"
+  },
+  {
+    "mask": "Veil",
+    "source": "https://cdn.shd.gg/items/renders/skins/player_mask_huntermask_13-67c01162ee3c.webp",
+    "file": "assets/masks/veil.webp"
+  },
+  {
+    "mask": "Shapeless",
+    "source": "https://cdn.shd.gg/items/renders/skins/player_mask_huntermask_dru_f-bfbb0c42e94f.webp",
+    "file": "assets/masks/shapeless.webp"
+  },
+  {
+    "mask": "Freedom",
+    "source": "https://cdn.shd.gg/items/renders/skins/player_gear_mask_y5s3_hunter_boss_mask-6817e8ddeebc.webp",
+    "file": "assets/masks/freedom.webp"
+  }
+]

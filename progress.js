@@ -1,4 +1,4 @@
-import {HUNTS} from './data.js';
+import {HUNTS} from './data.js?v=2';
 export const PROGRESS_KEY='division2-hunter-planner-v1';
 export function cleanProgress(value){
  if(!value||typeof value!=='object'||!value.collected||typeof value.collected!=='object'||Array.isArray(value.collected))throw new Error('Choose a Hunter Timer progress backup.');
