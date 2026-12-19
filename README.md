@@ -35,3 +35,7 @@ Brooklyn detailed map and marker coordinates: [Strappazzon](https://github.com/S
 Track hunt opens a combined map-and-steps tab, selects the correct region, and centers the available marker. Travel references, activation steps, timed gates and mask checks remain in the shared tracked-Hunter panel. On desktop the panel sticks near the top and scrolls independently with a pinned heading. On phones the map and full checklist stack and use normal page scrolling. Browse hunts returns to the library.
 
 The Hunter timer & checklist library includes individual mask checkboxes on every card and a per-map complete-all checkbox with a collected count. Whole-map changes apply to every mask on that map, including masks hidden by search or availability filters. Partial maps display a mixed checkbox state. Undo checklist change restores the previous collection. New visitors mark existing collections once; saved progress loads on subsequent visits in the same browser.
+
+## Clock corrections
+
+Clock settings includes −1 / +1 game-minute nudges for a fixed offset. Correct drift estimates the day length from the previous sync and a new manually observed game time; wait at least two real minutes (about five recommended) in the same server session. Short, stale, backwards or implausible samples are rejected. The nonuniform hour model remains an estimate. Normal Sync resets the reference time and uses the displayed day length. Visibility/focus refreshes recalculate from elapsed wall time.
