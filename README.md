@@ -53,3 +53,5 @@ Mask placement: card thumbnails sit beside the name/location in the card summary
 ## Keep screen awake
 
 The screen-awake checkbox applies across every Hunter tab, including maps and checklists, even before clock sync. It requests a screen wake lock while the app is visible, releases it when unchecked or the page is hidden, and requests it again when returning. The preference is saved independently of checklist backups. Unsupported browsers and blocked requests show a status message. It cannot keep a hidden/minimized app or a manually locked device awake.
+
+Phone wake-lock recovery: bounded retries after an unexpected release, retries after returning or tapping the page, and a Reactivate control. A request rejected by the OS is not retried in a constant loop. Phone help explains external-browser and battery-mode limits; support cannot be guaranteed in embedded browsers or against OS lock policies.
