@@ -20,6 +20,12 @@ No account, analytics, game connection or backend. All records are stored on the
 
 ## Locations tab
 
-Actual game-map backgrounds for Washington D.C., Lower Manhattan, Brooklyn and Central Park / Upper West Side, with zoom, pan, searchable location notes and links back to the hunt tracker. Location descriptions and guide links are provided separately; exact Hunter pins are not yet verified.
+Actual game-map backgrounds for Washington D.C., Lower Manhattan, Brooklyn and Central Park / Upper West Side, with zoom, pan, searchable location notes and links back to the hunt tracker. Numbered markers identify encounter areas and puzzle entrances. Dashed markers are approximate search areas, while solid Brooklyn markers use published community coordinates. Phoenix and Blacksmith remain unpinned until their positions are verified.
 
 Map backgrounds sourced from [SHD Intel](https://shd.gg/d2/map/washington-dc); game imagery © Ubisoft. See the map-specific attribution link in the app.
+
+## Personal completion tracking
+
+Each visitor gets their own browser-local checklist. The Locations and Hunter timer tabs share the same mask completion record. Completing a multi-mask encounter requires checking each mask. No progress is uploaded to GitHub or shared with other visitors. Browser storage clearing/private browsing may remove progress. Use Back up progress / Import progress to move a checklist between devices; there is no automatic account sync. Imports validate known masks and route steps and can be undone in the timer panel.
+
+Brooklyn detailed map and marker coordinates: [Strappazzon](https://github.com/Strappazzon/td2-map-brooklyn), [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). Image unmodified; coordinates converted to percentages in map-pins.js. This adapted Brooklyn location data is available under the same license; see assets/maps/LICENSE-brooklyn.txt. Other map positions are approximate planning annotations based on the linked guides, not surveyed spawn coordinates.

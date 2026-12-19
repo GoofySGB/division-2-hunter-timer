@@ -1,4 +1,5 @@
 import {HUNTS,MAPS,SOURCES} from './data.js';
+import {cleanProgress} from './progress.js';
 import {validClock,snapshot,hhmm,duration,until,windowStatus,windowLabel} from './clock.js';
 const $=id=>document.getElementById(id),KEY='division2-hunter-planner-v1';
 const masks=new Set(HUNTS.flatMap(h=>h.masks));
@@ -6,7 +7,7 @@ let state={clock:null,selected:'demon',map:'all',collected:{},steps:{},indexes:{
 try{const saved=JSON.parse(localStorage.getItem(KEY));if(saved&&typeof saved==='object'){for(const k of ['collected','steps','indexes','overrides'])if(saved[k]&&typeof saved[k]==='object'&&!Array.isArray(saved[k]))state[k]=saved[k];if(validClock(saved.clock))state.clock=saved.clock;if(HUNTS.some(h=>h.id===saved.selected))state.selected=saved.selected;if(saved.map==='all'||MAPS[saved.map])state.map=saved.map;state.sound=saved.sound===true;state.notifications=saved.notifications===true}}catch{}
 let undo=null,audio=null,lastOpen=null,lastFilterKey='',cards=new Map();
 const el=(tag,text,cls)=>{const node=document.createElement(tag);if(text!==undefined)node.textContent=text;if(cls)node.className=cls;return node};
-function save(){try{localStorage.setItem(KEY,JSON.stringify(state));return true}catch{$('actionNotice').textContent='Browser storage is unavailable. Progress lasts only for this open page.';return false}}
+function save(){document.dispatchEvent(new CustomEvent('hunter:progress',{detail:{...state.collected}}));try{localStorage.setItem(KEY,JSON.stringify(state));return true}catch{$('actionNotice').textContent='Browser storage is unavailable. Progress lasts only for this open page.';return false}}
 const selected=()=>HUNTS.find(h=>h.id===state.selected);
 const stepIndex=h=>Math.min(h.steps.length-1,Math.max(0,Number.isInteger(state.indexes[h.id])?state.indexes[h.id]:0));
 function windows(h){const w=state.overrides[h.id+':'+stepIndex(h)];return Array.isArray(w)&&w.length===2&&w.every(Number.isInteger)&&w.every(n=>n>=0&&n<1440)&&w[0]!==w[1]?[w]:h.steps[stepIndex(h)].window}
@@ -61,3 +62,10 @@ state.notifications=state.notifications&&'Notification'in window&&Notification.p
 fillClockFields();renderFocus();renderList();updateClock();setInterval(updateClock,1000);
 
 document.addEventListener('hunter:track',e=>{if(!HUNTS.some(h=>h.id===e.detail))return;state.selected=e.detail;lastOpen=null;save();renderFocus();renderList();updateClock()});
+
+// One progress record per browser; both tabs use the same collection.
+document.addEventListener('hunter:progress-request',()=>document.dispatchEvent(new CustomEvent('hunter:progress',{detail:{...state.collected}})));
+document.addEventListener('hunter:complete',e=>{const {mask,checked}=e.detail||{};if(!masks.has(mask)||typeof checked!=='boolean')return;checkpoint();state.collected[mask]=checked;save();renderFocus();renderList();updateClock()});
+$('exportProgress').onclick=()=>{const backup={app:'division2-hunter-timer',version:1,...cleanProgress(state)};const url=URL.createObjectURL(new Blob([JSON.stringify(backup,null,2)],{type:'application/json'}));const a=document.createElement('a');a.href=url;a.download='hunter-progress.json';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);$('progressNotice').textContent='Backup downloaded. Import it on another device to copy your checklist.'};
+$('importProgress').onclick=()=>$('progressFile').click();
+$('progressFile').onchange=async()=>{const file=$('progressFile').files[0];if(!file)return;try{if(file.size>200000)throw new Error('This file is too large for a progress backup.');const data=JSON.parse(await file.text());if(data.app!=='division2-hunter-timer'||data.version!==1)throw new Error('Choose a Hunter Timer progress backup.');const progress=cleanProgress(data);checkpoint();Object.assign(state,progress);lastOpen=null;save();renderFocus();renderList();updateClock();$('progressNotice').textContent='Progress imported. Undo is available in the Hunter timer tab.'}catch(e){$('progressNotice').textContent=e.message||'Could not read that backup.'}finally{$('progressFile').value=''}};
