@@ -17,3 +17,9 @@ Serve this folder with any static web server, then open index.html through that 
 ## Privacy
 
 No account, analytics, game connection or backend. All records are stored on the current browser. On the same GitHub Pages origin, the optional **Use weather clock** button copies an existing Division 2 Timer game-clock sync without modifying that app's data.
+
+## Locations tab
+
+Actual game-map backgrounds for Washington D.C., Lower Manhattan, Brooklyn and Central Park / Upper West Side, with zoom, pan, searchable location notes and links back to the hunt tracker. Location descriptions and guide links are provided separately; exact Hunter pins are not yet verified.
+
+Map backgrounds sourced from [SHD Intel](https://shd.gg/d2/map/washington-dc); game imagery © Ubisoft. See the map-specific attribution link in the app.
