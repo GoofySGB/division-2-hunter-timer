@@ -1,23 +1,24 @@
+import {cleanSeasonTasks,validSeasonTaskId} from './seasonal-progress.js';
 import {MANHUNTS} from './manhunt-data.js?v=1';
 import {HUNTS,MAPS,SOURCES} from './data.js?v=2';
 import {maskThumbnails} from './mask-thumbnails.js';
-import {cleanProgress} from './progress.js?v=3';
+import {cleanProgress} from './progress.js?v=4';
 import {calibrateClock} from './clock-calibration.mjs';
 import {validClock,snapshot,hhmm,duration,until,windowStatus,windowLabel,position} from './clock.js';
 const $=id=>document.getElementById(id),KEY='division2-hunter-planner-v1';
 const masks=new Set([...HUNTS.flatMap(h=>h.masks),...MANHUNTS.map(h=>h.mask)]);
-let state={clock:null,selected:'demon',map:'all',collected:{},steps:{},indexes:{},overrides:{},sound:false,notifications:false};
-try{const saved=JSON.parse(localStorage.getItem(KEY));if(saved&&typeof saved==='object'){for(const k of ['collected','steps','indexes','overrides'])if(saved[k]&&typeof saved[k]==='object'&&!Array.isArray(saved[k]))state[k]=saved[k];if(validClock(saved.clock))state.clock=saved.clock;if(HUNTS.some(h=>h.id===saved.selected))state.selected=saved.selected;if(saved.map==='all'||MAPS[saved.map])state.map=saved.map;state.sound=saved.sound===true;state.notifications=saved.notifications===true}}catch{}
+let state={clock:null,selected:'demon',map:'all',collected:{},steps:{},indexes:{},overrides:{},seasonTasks:{},sound:false,notifications:false};
+try{const saved=JSON.parse(localStorage.getItem(KEY));if(saved&&typeof saved==='object'){for(const k of ['collected','steps','indexes','overrides'])if(saved[k]&&typeof saved[k]==='object'&&!Array.isArray(saved[k]))state[k]=saved[k];state.seasonTasks=cleanSeasonTasks(saved.seasonTasks);if(validClock(saved.clock))state.clock=saved.clock;if(HUNTS.some(h=>h.id===saved.selected))state.selected=saved.selected;if(saved.map==='all'||MAPS[saved.map])state.map=saved.map;state.sound=saved.sound===true;state.notifications=saved.notifications===true}}catch{}
 let undo=null,audio=null,lastOpen=null,lastFilterKey='',cards=new Map();
 const el=(tag,text,cls)=>{const node=document.createElement(tag);if(text!==undefined)node.textContent=text;if(cls)node.className=cls;return node};
-function save(){document.dispatchEvent(new CustomEvent('hunter:progress',{detail:{...state.collected}}));try{localStorage.setItem(KEY,JSON.stringify(state));return true}catch{$('actionNotice').textContent='Browser storage is unavailable. Progress lasts only for this open page.';return false}}
+function save(){document.dispatchEvent(new CustomEvent('hunter:season-progress',{detail:{...state.seasonTasks}}));document.dispatchEvent(new CustomEvent('hunter:progress',{detail:{...state.collected}}));try{localStorage.setItem(KEY,JSON.stringify(state));return true}catch{$('actionNotice').textContent='Browser storage is unavailable. Progress lasts only for this open page.';return false}}
 const selected=()=>HUNTS.find(h=>h.id===state.selected);
 const stepIndex=h=>Math.min(h.steps.length-1,Math.max(0,Number.isInteger(state.indexes[h.id])?state.indexes[h.id]:0));
 function windows(h){const w=state.overrides[h.id+':'+stepIndex(h)];return Array.isArray(w)&&w.length===2&&w.every(Number.isInteger)&&w.every(n=>n>=0&&n<1440)&&w[0]!==w[1]?[w]:h.steps[stepIndex(h)].window}
 const collected=h=>h.masks.every(m=>state.collected[m]);
 const missing=h=>h.requires.filter(m=>!state.collected[m]);
 function currentStatus(h,s){return windowStatus(windows(h),s)}
-function checkpoint(){undo=JSON.stringify({collected:state.collected,steps:state.steps,indexes:state.indexes,overrides:state.overrides});$('undo').hidden=false;$('undoProgress').hidden=false}
+function checkpoint(){undo=JSON.stringify({collected:state.collected,steps:state.steps,indexes:state.indexes,overrides:state.overrides,seasonTasks:state.seasonTasks});$('undo').hidden=false;$('undoProgress').hidden=false}
 function notify(text){$('actionNotice').textContent=text;if(state.sound)chime();if(state.notifications&&'Notification'in window&&Notification.permission==='granted')try{new Notification('Hunter Timer',{body:text})}catch{}}
 function unlock(){try{audio ||=new(window.AudioContext||window.webkitAudioContext)();audio.resume().catch(()=>{})}catch{}}
 function chime(){unlock();if(!audio)return;for(let i=0;i<3;i++){const o=audio.createOscillator(),g=audio.createGain(),t=audio.currentTime+i*.35;o.frequency.value=i===1?880:660;g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(.3,t+.02);g.gain.exponentialRampToValueAtTime(.001,t+.28);o.connect(g);g.connect(audio.destination);o.start(t);o.stop(t+.3);o.onended=()=>{o.disconnect();g.disconnect()}}}
@@ -71,7 +72,7 @@ function trackHunt(id){if(!HUNTS.some(h=>h.id===id))return;state.selected=id;las
 document.addEventListener('hunter:track',e=>trackHunt(e.detail));
 
 // One progress record per browser; both tabs use the same collection.
-document.addEventListener('hunter:progress-request',()=>document.dispatchEvent(new CustomEvent('hunter:progress',{detail:{...state.collected}})));
+document.addEventListener('hunter:progress-request',()=>{document.dispatchEvent(new CustomEvent('hunter:progress',{detail:{...state.collected}}));document.dispatchEvent(new CustomEvent('hunter:season-progress',{detail:{...state.seasonTasks}}))});
 document.addEventListener('hunter:complete',e=>{const {mask,checked}=e.detail||{};if(!masks.has(mask)||typeof checked!=='boolean')return;checkpoint();state.collected[mask]=checked;save();renderFocus();renderList();updateClock()});
 $('exportProgress').onclick=()=>{const backup={app:'division2-hunter-timer',version:1,...cleanProgress(state)};const url=URL.createObjectURL(new Blob([JSON.stringify(backup,null,2)],{type:'application/json'}));const a=document.createElement('a');a.href=url;a.download='hunter-progress.json';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);$('progressNotice').textContent='Backup downloaded. Import it on another device to copy your checklist.'};
 $('importProgress').onclick=()=>$('progressFile').click();
@@ -84,3 +85,5 @@ for(const type of ['visibilitychange','pageshow','focus'])window.addEventListene
 for(const [id,delta]of [['clockBack',-1],['clockAhead',1]])$(id).onclick=()=>{const s=snapshot(state.clock);if(!s){$('clockNotice').textContent='Sync the game time first.';return}state.clock={anchor:Date.now(),minutes:((s.minutes+delta)%1440+1440)%1440,cycle:s.cycle};lastOpen=null;save();fillClockFields();updateClock();$('clockNotice').textContent='Clock moved '+(delta>0?'ahead':'back')+' one game minute. Speed unchanged.'};
 
 document.addEventListener('hunter:complete-manhunts',e=>{if(typeof e.detail!=='boolean')return;checkpoint();for(const h of MANHUNTS)state.collected[h.mask]=e.detail;save();renderFocus();renderList();updateClock();$('progressNotice').textContent='Manhunt masks updated. Undo is available above.'});
+
+document.addEventListener('hunter:season-complete',e=>{const {ids,checked}=e.detail||{};if(!Array.isArray(ids)||ids.length<1||ids.length>10||!ids.every(validSeasonTaskId)||typeof checked!=='boolean')return;checkpoint();for(const id of ids){if(checked)state.seasonTasks[id]=true;else delete state.seasonTasks[id]}save();$('progressNotice').textContent='Weekly progress saved. Undo is available above.'});

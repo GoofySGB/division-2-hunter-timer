@@ -63,3 +63,13 @@ The Manhunt masks tab lists four replayable legacy-finale Hunter rewards: Deceit
 All four completion checks use the existing per-browser collection, Undo, and backup/import. Freedom stays a single shared record. The overall collection is 43 unique masks across 34 encounters; existing map-completion checks continue to cover only their original map lists. No unverified mission map pins or new mask images are invented.
 
 Manhunt cards include local mask renders for Deceit, Freedom, Wolves, and Ruin, using the shared thumbnail component. Source records and SHD Intel / Ubisoft attribution match the main checklist.
+
+## Automatic weekly intel
+
+`data/live-intel.json` holds source-linked released scout objectives and archived weekly guides. `scripts/update-intel.mjs` fetches RAT Blastards’ published scout guide, ignores commented unreleased content, validates it, preserves earlier weeks, and archives the old checklist when the source publishes a new active season. It retains the last good data if the source fails or changes format. It never invents unreleased objectives or assumes every old scout remains replayable. Published finale replay availability is maintained separately in `manhunt-data.js`.
+
+The GitHub Actions workflow checks at 08:17, 14:17, and 20:17 UTC daily, validates the data and tests, commits only the feed, then explicitly requests a Pages build (a token-authored commit alone does not trigger a legacy Pages build). `workflow_dispatch` allows a manual check. Failed checks leave the previous guide live. GitHub can delay scheduled jobs or disable inactive repository schedules; the UI flags a successful check older than 48 hours. Source attribution stays on each scout. The open website checks for fresh JSON every 15 minutes and when returning to the tab.
+
+Weekly task IDs use season/week/task identifiers rather than the text, so refreshing the guide preserves completion. Progress stays in the visitor’s existing local browser record and includes Undo and backup/import. Old backups without weekly data still import. No game login, personal game state, or browser data is sent to the updater.
+
+New Hunter masks, activation windows, DLC maps and map pins need sourced verification. Recurring Codex research maintains those catalog entries; this local research requires Codex and the Mac to be available. The GitHub scout importer runs without the Mac. Do not claim the guide importer discovers arbitrary new DLC puzzle routes by itself.

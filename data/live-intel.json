@@ -1,0 +1,96 @@
+{
+  "schemaVersion": 1,
+  "lastCheckedAt": "2026-12-21T05:35:50.025Z",
+  "lastContentUpdate": "2026-12-21T05:35:50.025Z",
+  "seasons": [
+    {
+      "id": "y8s4-spearfall",
+      "sourceKey": "spearfall",
+      "title": "Spearfall · Year 8 Season 4",
+      "status": "active",
+      "currentWeek": 4,
+      "totalWeeks": 13,
+      "startsAt": "2026-11-26",
+      "expectedEndsAt": "2027-03-16",
+      "calendarSource": "https://shd.gg/d2/manhunts/year-8-season-4",
+      "weeks": [
+        {
+          "number": 1,
+          "title": "Scout 1",
+          "sourceUrl": "https://www.ratblastards.com/guides/scout-objectives#spearfall-week01",
+          "tasks": [
+            {
+              "id": "y8s4-spearfall:w1:t1",
+              "text": "Eliminate Hyenas in Downtown West. (10)"
+            },
+            {
+              "id": "y8s4-spearfall:w1:t2",
+              "text": "Eliminate Outcasts in Constitution Hall. (10)"
+            },
+            {
+              "id": "y8s4-spearfall:w1:t3",
+              "text": "Eliminate True Sons in Southwest. (10)"
+            }
+          ]
+        },
+        {
+          "number": 2,
+          "title": "Scout 2",
+          "sourceUrl": "https://www.ratblastards.com/guides/scout-objectives#spearfall-week02",
+          "tasks": [
+            {
+              "id": "y8s4-spearfall:w2:t1",
+              "text": "Secure any Control Point in West Potomac Park."
+            },
+            {
+              "id": "y8s4-spearfall:w2:t2",
+              "text": "Complete Resource Convoys. (2)"
+            },
+            {
+              "id": "y8s4-spearfall:w2:t3",
+              "text": "Complete Outcast Propaganda Broadcast activities. (2)"
+            }
+          ]
+        },
+        {
+          "number": 3,
+          "title": "Scout 3",
+          "sourceUrl": "https://www.ratblastards.com/guides/scout-objectives#spearfall-week03",
+          "tasks": [
+            {
+              "id": "y8s4-spearfall:w3:t1",
+              "text": "Eliminate Hyenas (20)."
+            },
+            {
+              "id": "y8s4-spearfall:w3:t2",
+              "text": "Complete DCD Headquarters on any difficulty."
+            },
+            {
+              "id": "y8s4-spearfall:w3:t3",
+              "text": "Eliminate named or elite True Sons. (5)"
+            }
+          ]
+        },
+        {
+          "number": 4,
+          "title": "Scout 4 — HVT 1",
+          "sourceUrl": "https://www.ratblastards.com/guides/scout-objectives#spearfall-week04",
+          "tasks": [
+            {
+              "id": "y8s4-spearfall:w4:t1",
+              "text": "Eliminate elite Black Tusk. (5)"
+            },
+            {
+              "id": "y8s4-spearfall:w4:t2",
+              "text": "Destroy Warhound Convoys in West Potomac Park. (2)"
+            },
+            {
+              "id": "y8s4-spearfall:w4:t3",
+              "text": "Bounty: Gundwin (West Potomac Park)."
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,39 @@
+name: Update weekly Manhunt intel
+on:
+  schedule:
+    - cron: '17 8,14,20 * * *'
+  workflow_dispatch:
+permissions:
+  contents: write
+  pages: write
+concurrency:
+  group: weekly-intel
+  cancel-in-progress: false
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Fetch released scout objectives
+        run: node scripts/update-intel.mjs
+      - name: Validate content and saved-progress compatibility
+        run: node --test tests/*.test.js
+      - name: Save checked guide
+        id: save
+        run: |
+          if git diff --quiet -- data/live-intel.json; then exit 0; fi
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add data/live-intel.json
+          git commit -m 'Refresh published Manhunt scout objectives'
+          git push
+          echo 'changed=true' >> "$GITHUB_OUTPUT"
+      - name: Publish refreshed guide on GitHub Pages
+        if: steps.save.outputs.changed == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh api --method POST "repos/$GITHUB_REPOSITORY/pages/builds"
