@@ -30,14 +30,13 @@ function render(){
  first=false;
 }
 async function refresh(){
- if(loading)return;loading=true;$('refreshIntel').disabled=true;
+ if(loading)return;loading=true;
  try{const response=await fetch('data/live-intel.json',{cache:'no-store'});if(!response.ok)throw new Error('Unavailable');data=validateIntel(await response.json());render();
  const stamp=data.lastCheckedAt?new Date(data.lastCheckedAt):null,stale=stamp&&Date.now()-stamp.getTime()>48*3600000;
  $('intelStatus').textContent=(stale?'Update checks are delayed. Last successful check: ':'Updates last checked: ')+(stamp?stamp.toLocaleString():'Not yet checked')+'. New published weeks appear automatically; your checks are kept.';
- }catch{$('intelStatus').textContent=data?'Could not check for updates. Keeping the last loaded guide and your progress.':'The weekly guide could not load. Your saved progress is safe. Try Check for updates.'}
- finally{loading=false;$('refreshIntel').disabled=false}
+ }catch{$('intelStatus').textContent=data?'Could not check for updates. Keeping the last loaded guide and your progress.':'The weekly guide could not load. Your saved progress is safe. Updates will retry automatically.'}
+ finally{loading=false}
 }
-$('refreshIntel').onclick=refresh;
 document.addEventListener('hunter:season-progress',e=>{completed=cleanSeasonTasks(e.detail);render()});
 document.dispatchEvent(new Event('hunter:progress-request'));
 window.addEventListener('storage',e=>{if(e.key==='division2-hunter-planner-v1'){try{completed=cleanSeasonTasks(JSON.parse(e.newValue)?.seasonTasks)}catch{completed={}}render()}});

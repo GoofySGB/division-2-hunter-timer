@@ -75,3 +75,5 @@ Weekly task IDs use season/week/task identifiers rather than the text, so refres
 New Hunter masks, activation windows, DLC maps and map pins need sourced verification. Recurring Codex research maintains those catalog entries; this local research requires Codex and the Mac to be available. The GitHub scout importer runs without the Mac. Do not claim the guide importer discovers arbitrary new DLC puzzle routes by itself.
 
 Research checks also follow maintained threads in r/thedivision and r/Division2, including the Brooklyn Hunter guide megathread, Central Park puzzle guides and new seasonal Scout posts. Community corrections are cross-checked against current walkthroughs and official notes before changing requirements. Research provenance stays in repository notes; the interface keeps useful objective and mission walkthrough links. Main tabs use uniform four-column desktop and two-column phone layouts.
+
+Visitors do not need a manual update button: weekly intel refreshes on page load, when returning to the tab, and every 15 minutes while visible. GitHub performs upstream checks separately.
