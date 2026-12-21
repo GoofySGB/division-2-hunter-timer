@@ -1,4 +1,4 @@
-import {maskThumbnails} from './mask-thumbnails.js';
+import {maskThumbnails} from './mask-thumbnails.js?v=2';
 import {MANHUNTS} from './manhunt-data.js?v=1';
 const $=id=>document.getElementById(id);
 let completed={};

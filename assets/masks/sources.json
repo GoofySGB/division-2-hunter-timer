@@ -213,5 +213,12 @@
     "mask": "Ruin",
     "source": "https://cdn.shd.gg/items/renders/skins/player_gear_y7s3_climax_mask-620bd7c62815.webp",
     "file": "assets/masks/ruin.webp"
+  },
+  {
+    "mask": "Drífa",
+    "source": "https://cdn.shd.gg/items/renders/skins/player_gear_mtx_y8s4_drifa_boss_drop_headgear-8a58a824b4b9.webp",
+    "file": "assets/masks/drifa.webp",
+    "page": "https://shd.gg/d2/skins/masks/drifa-unleashed-headgear",
+    "rewardGuide": "https://cixgaming.com/articles/division-2-drifa-unleashed/"
   }
 ]
