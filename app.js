@@ -1,10 +1,11 @@
+import {MANHUNTS} from './manhunt-data.js?v=1';
 import {HUNTS,MAPS,SOURCES} from './data.js?v=2';
 import {maskThumbnails} from './mask-thumbnails.js';
-import {cleanProgress} from './progress.js?v=2';
+import {cleanProgress} from './progress.js?v=3';
 import {calibrateClock} from './clock-calibration.mjs';
 import {validClock,snapshot,hhmm,duration,until,windowStatus,windowLabel,position} from './clock.js';
 const $=id=>document.getElementById(id),KEY='division2-hunter-planner-v1';
-const masks=new Set(HUNTS.flatMap(h=>h.masks));
+const masks=new Set([...HUNTS.flatMap(h=>h.masks),...MANHUNTS.map(h=>h.mask)]);
 let state={clock:null,selected:'demon',map:'all',collected:{},steps:{},indexes:{},overrides:{},sound:false,notifications:false};
 try{const saved=JSON.parse(localStorage.getItem(KEY));if(saved&&typeof saved==='object'){for(const k of ['collected','steps','indexes','overrides'])if(saved[k]&&typeof saved[k]==='object'&&!Array.isArray(saved[k]))state[k]=saved[k];if(validClock(saved.clock))state.clock=saved.clock;if(HUNTS.some(h=>h.id===saved.selected))state.selected=saved.selected;if(saved.map==='all'||MAPS[saved.map])state.map=saved.map;state.sound=saved.sound===true;state.notifications=saved.notifications===true}}catch{}
 let undo=null,audio=null,lastOpen=null,lastFilterKey='',cards=new Map();
@@ -50,7 +51,7 @@ function updateFocus(s){const h=selected(),status=currentStatus(h,s),locked=miss
  const open=status.open&&!locked&&!done;if(lastOpen===false&&open)notify(h.masks.join(' / ')+': tracked step window is open.');lastOpen=open;
 }
 function updateClock(){const s=snapshot(state.clock);if(s){$('gameTime').textContent=hhmm(s.minutes);const night=s.minutes>=1260||s.minutes<360;$('period').textContent=night?'NIGHT':'DAY';$('periodIcon').textContent=night?'☾':'☀';$('dayCountdown').textContent=(night?'Until sunrise · ':'Until night · ')+duration(until(s,night?360:1260))+' real time'}else{$('gameTime').textContent='--:--';$('period').textContent='SYNC TO GAME';$('periodIcon').textContent=''}
- $('maskCount').textContent=Array.from(masks).filter(m=>state.collected[m]).length+' / '+masks.size;$('huntCount').textContent=HUNTS.length;$('openCount').textContent=s?HUNTS.filter(h=>currentStatus(h,s).open&&!collected(h)&&!missing(h).length).length:'—';updateFocus(s);const key=filterHunts(s).map(h=>h.id).join(',');if(key!==lastFilterKey)renderList(s);else updateBadges(s)
+ $('maskCount').textContent=Array.from(masks).filter(m=>state.collected[m]).length+' / '+masks.size;$('huntCount').textContent=new Set([...HUNTS.map(h=>h.id),...MANHUNTS.map(h=>h.id)]).size;$('openCount').textContent=s?HUNTS.filter(h=>currentStatus(h,s).open&&!collected(h)&&!missing(h).length).length:'—';updateFocus(s);const key=filterHunts(s).map(h=>h.id).join(',');if(key!==lastFilterKey)renderList(s);else updateBadges(s)
 }
 $('syncForm').addEventListener('submit',e=>{e.preventDefault();const h=$('hours').value,m=$('minutes').value,cycle=Number($('cycle').value);if(!/^\d{1,2}$/.test(h)||!/^\d{1,2}$/.test(m)||Number(h)>23||Number(m)>59||!Number.isFinite(cycle)||cycle<1||cycle>1440){$('clockNotice').textContent='Enter valid 24-hour time and a 1–1440 minute cycle.';return}const observed=Number(h)*60+Number(m),correct=e.submitter?.id==='correctDrift';try{state.clock=correct?calibrateClock(state.clock,observed,Date.now(),position):{anchor:Date.now(),minutes:observed,cycle}}catch(error){$('clockNotice').textContent=error.message;return}$('cycle').value=Number(state.clock.cycle.toFixed(3));lastOpen=null;save();$('clockNotice').textContent=correct?'Clock speed adjusted from your two readings. Recheck in about 5 minutes.':'Synced. After about 5 minutes, enter the game time again and choose Correct drift if needed.';if(state.sound)unlock();updateClock()});
 function readWeatherClock(){try{const clock=JSON.parse(localStorage.getItem('division2-game-clock-v1'));return validClock(clock)?clock:null}catch{return null}}
@@ -81,3 +82,5 @@ $('undoProgress').onclick=()=>$('undo').click();
 for(const type of ['visibilitychange','pageshow','focus'])window.addEventListener(type,()=>updateClock());
 
 for(const [id,delta]of [['clockBack',-1],['clockAhead',1]])$(id).onclick=()=>{const s=snapshot(state.clock);if(!s){$('clockNotice').textContent='Sync the game time first.';return}state.clock={anchor:Date.now(),minutes:((s.minutes+delta)%1440+1440)%1440,cycle:s.cycle};lastOpen=null;save();fillClockFields();updateClock();$('clockNotice').textContent='Clock moved '+(delta>0?'ahead':'back')+' one game minute. Speed unchanged.'};
+
+document.addEventListener('hunter:complete-manhunts',e=>{if(typeof e.detail!=='boolean')return;checkpoint();for(const h of MANHUNTS)state.collected[h.mask]=e.detail;save();renderFocus();renderList();updateClock();$('progressNotice').textContent='Manhunt masks updated. Undo is available above.'});

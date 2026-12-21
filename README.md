@@ -8,7 +8,7 @@ Uses iKia87's measured nonuniform game hours, scaled to a configurable 72-minute
 
 Availability refers to the selected **step**, not automatic Hunter spawning. Midnight-wrapping and narrow windows are supported. Night is shown from 21:00–06:00; most night Hunter steps use a conservative 21:00–05:00 planning interval. Conflicting sources and unconfirmed Phoenix timing are called out. Custom overrides apply to individual steps. Sound/notifications require browser permission and an awake device; background scheduling is not guaranteed.
 
-Content covers 30 open-world encounters / 40 masks in Washington D.C., Lower Manhattan, Brooklyn and Central Park, including Warlords encounters that physically take place in D.C. It does not claim to list every mission, event or store mask. The curated locations are written landmarks and travel references, not invented map pins. Source links are stored in data.js and available in each hunt's location details.
+The main map checklist covers 31 encounters / 40 masks in Washington D.C., Lower Manhattan, Brooklyn and Central Park, including Warlords encounters that physically take place in D.C. It does not claim to list every mission, event or store mask. The curated locations are written landmarks and travel references, not invented map pins. Source links are stored in data.js and available in each hunt's location details.
 
 ## Local use
 
@@ -55,3 +55,9 @@ Mask placement: card thumbnails sit beside the name/location in the card summary
 The screen-awake checkbox applies across every Hunter tab, including maps and checklists, even before clock sync. It requests a screen wake lock while the app is visible, releases it when unchecked or the page is hidden, and requests it again when returning. The preference is saved independently of checklist backups. Unsupported browsers and blocked requests show a status message. It cannot keep a hidden/minimized app or a manually locked device awake.
 
 Phone wake-lock recovery: bounded retries after an unexpected release, retries after returning or tapping the page, and a Reactivate control. A request rejected by the OS is not retried in a constant loop. Phone help explains external-browser and battery-mode limits; support cannot be guaranteed in embedded browsers or against OS lock policies.
+
+## Manhunt masks
+
+The Manhunt masks tab lists four replayable legacy-finale Hunter rewards: Deceit (Coney Island / Schaeffer), Freedom (Stranded Tanker / Kelso), Wolves (Roosevelt Island / Kelso, Master), and Ruin (United Ironworks / Anderson, Master with a hidden trigger). Their availability depends on mission access and difficulty, rather than day/night time. Card walkthroughs cite their own sources. The Drífa notice distinguishes the limited Polar Light event from legacy replay.
+
+All four completion checks use the existing per-browser collection, Undo, and backup/import. Freedom stays a single shared record. The overall collection is 43 unique masks across 34 encounters; existing map-completion checks continue to cover only their original map lists. No unverified mission map pins or new mask images are invented.
