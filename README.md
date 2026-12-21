@@ -68,7 +68,7 @@ Manhunt cards include local mask renders for Deceit, Freedom, Wolves, and Ruin, 
 
 `data/live-intel.json` holds source-linked released scout objectives and archived weekly guides. `scripts/update-intel.mjs` fetches RAT Blastards’ published scout guide, ignores commented unreleased content, validates it, preserves earlier weeks, and archives the old checklist when the source publishes a new active season. It retains the last good data if the source fails or changes format. It never invents unreleased objectives or assumes every old scout remains replayable. Published finale replay availability is maintained separately in `manhunt-data.js`.
 
-The GitHub Actions workflow checks at 08:17, 14:17, and 20:17 UTC daily, validates the data and tests, commits only the feed, then explicitly requests a Pages build (a token-authored commit alone does not trigger a legacy Pages build). `workflow_dispatch` allows a manual check. Failed checks leave the previous guide live. GitHub can delay scheduled jobs or disable inactive repository schedules; the UI flags a successful check older than 48 hours. Source attribution stays on each scout. The open website checks for fresh JSON every 15 minutes and when returning to the tab.
+The GitHub Actions workflow evaluates owner settings at 17 minutes past each hour. By default it fetches at 08:17, 14:17, and 20:17 UTC, with extra Tuesday checks at 09:17, 10:17, 11:17, 12:17, and 17:17 UTC. It validates the data and tests, commits only the feed, then explicitly requests a Pages build (a token-authored commit alone does not trigger a legacy Pages build). `workflow_dispatch` allows a manual check. Failed checks leave the previous guide live. GitHub can delay scheduled jobs or disable inactive repository schedules; the UI flags a successful check older than 48 hours. Source attribution stays on each scout. The open website checks for fresh JSON every 15 minutes and when returning to the tab.
 
 Weekly task IDs use season/week/task identifiers rather than the text, so refreshing the guide preserves completion. Progress stays in the visitor’s existing local browser record and includes Undo and backup/import. Old backups without weekly data still import. No game login, personal game state, or browser data is sent to the updater.
 
@@ -77,3 +77,17 @@ New Hunter masks, activation windows, DLC maps and map pins need sourced verific
 Research checks also follow maintained threads in r/thedivision and r/Division2, including the Brooklyn Hunter guide megathread, Central Park puzzle guides and new seasonal Scout posts. Community corrections are cross-checked against current walkthroughs and official notes before changing requirements. Research provenance stays in repository notes; the interface keeps useful objective and mission walkthrough links. Main tabs use uniform four-column desktop and two-column phone layouts.
 
 Visitors do not need a manual update button: weekly intel refreshes on page load, when returning to the tab, and every 15 minutes while visible. GitHub performs upstream checks separately.
+
+## Owner update controls
+
+Edit repository Settings → Secrets and variables → Actions → Variables: <https://github.com/GoofySGB/division-2-hunter-timer/settings/variables/actions>. GitHub requires collaborator access to read or edit repository variables; public website visitors cannot change them. The workflow source remains in the public repository.
+
+- `AUTO_UPDATE_ENABLED`: `true` or `false` to enable/pause hosted weekly-guide refreshes.
+- `AUTO_UPDATE_HOURS_UTC`: comma-separated UTC hours, default `8,14,20`.
+- `AUTO_UPDATE_TUESDAY_HOURS_UTC`: Tuesday hours, default `8,9,10,11,12,14,17,20`, covering the weekly release and later guide publication.
+
+All checks run at minute 17 of the selected hour. GitHub can delay scheduled jobs; objectives are only imported after the upstream guide publishes them. Invalid settings fail without changing the live guide. Manual workflow runs bypass the hour filter but respect the pause switch. The separate local Hunter/DLC research task is managed privately in Codex Scheduled; its schedule is not controlled by these hosted-updater variables.
+
+## Full progress backups
+
+Normal browser closing preserves local progress. Back Up Progress downloads a dated version-2 JSON file containing collected masks, completed route and weekly tasks, the selected Hunter, active route-step indexes, map filter, and custom timing windows. Restore Progress accepts versions 1 and 2 and works after local site data has been cleared or on another device, provided the visitor kept the downloaded file. Restore does not recover a file that was never downloaded, and clearing site data removes the automatic local copy. Backups do not go to GitHub or a shared server; visitors can save their file to their own cloud drive. The game-clock sync is session-specific and must be checked/resynced after changing servers.

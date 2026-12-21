@@ -39,3 +39,5 @@ function centerTracked(h){const pin=PINS[h.id];if(!pin)return;setZoom(2.5);viewp
 document.addEventListener('hunter:open',e=>{const h=HUNTS.find(h=>h.id===e.detail);if(!h)return;trackedId=h.id;region=h.map;$('locationSearch').value='';showTab('activeHunt');renderMap();selectPin(h);requestAnimationFrame(()=>centerTracked(h));$('activeHuntPanel').scrollIntoView({behavior:'smooth',block:'start'});focusPanel.scrollTop=0;focusPanel.focus({preventScroll:true})});
 $('regionMap').addEventListener('load',()=>{if(!$('activeHuntPanel').hidden)centerTracked(HUNTS.find(h=>h.id===trackedId))});
 focusPanel.querySelector('.browse-link').addEventListener('click',e=>{e.preventDefault();showTab('planner');$('huntLibrary').scrollIntoView({behavior:'smooth',block:'start'})});
+
+document.addEventListener('hunter:restored',e=>{const h=HUNTS.find(h=>h.id===e.detail);if(!h)return;trackedId=h.id;if(!$('activeHuntPanel').hidden){region=h.map;renderMap();selectPin(h);requestAnimationFrame(()=>centerTracked(h))}});

@@ -1,7 +1,7 @@
 name: Update weekly Manhunt intel
 on:
   schedule:
-    - cron: '17 8,14,20 * * *'
+    - cron: '17 * * * *'
   workflow_dispatch:
 permissions:
   contents: write
@@ -15,15 +15,26 @@ jobs:
     timeout-minutes: 10
     steps:
       - uses: actions/checkout@v4
+      - name: Check owner update settings
+        id: policy
+        env:
+          AUTO_UPDATE_ENABLED: ${{ vars.AUTO_UPDATE_ENABLED }}
+          AUTO_UPDATE_HOURS_UTC: ${{ vars.AUTO_UPDATE_HOURS_UTC }}
+          AUTO_UPDATE_TUESDAY_HOURS_UTC: ${{ vars.AUTO_UPDATE_TUESDAY_HOURS_UTC }}
+        run: node scripts/update-policy.mjs
       - uses: actions/setup-node@v4
+        if: steps.policy.outputs.run == 'true'
         with:
           node-version: '22'
       - name: Fetch released scout objectives
+        if: steps.policy.outputs.run == 'true'
         run: node scripts/update-intel.mjs
       - name: Validate content and saved-progress compatibility
+        if: steps.policy.outputs.run == 'true'
         run: node --test tests/*.test.js
       - name: Save checked guide
         id: save
+        if: steps.policy.outputs.run == 'true'
         run: |
           if git diff --quiet -- data/live-intel.json; then exit 0; fi
           git config user.name 'github-actions[bot]'
