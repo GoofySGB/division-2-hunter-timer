@@ -1,0 +1,2 @@
+export const EVENT_MASKS=[{id:'drifa-polar-light-2026',name:'Drífa',event:'Polar Light',starts:'2026-12-17',ends:'2027-01-07',location:'Lower Manhattan',guide:'https://www.ubisoft.com/en-us/game/the-division/the-division-2/news-updates/3uzDeXIWYA8ppeSIcmr0md/tuy8s41-polar-light-event-central-park-updates-more'}];
+export function cleanEventMasks(value){const result={};for(const event of EVENT_MASKS)if(value?.[event.id]===true)result[event.id]=true;return result}

@@ -14,3 +14,16 @@ test('owner settings control pause and UTC hours without editing workflow source
  assert.equal(shouldUpdate({GITHUB_EVENT_NAME:'workflow_dispatch'}),true);
  assert.throws(()=>shouldUpdate({AUTO_UPDATE_HOURS_UTC:'24'}));assert.throws(()=>shouldUpdate({AUTO_UPDATE_ENABLED:'perhaps'}));
 });
+
+test('admin weekly schedule follows local time and runs at most once after its start',()=>{
+ const settings=JSON.stringify({enabled:true,mode:'weekly',days:[2,5],time:'11:00',timezone:'America/New_York',everyWeeks:1});
+ const env={HUNTER_UPDATE_SCHEDULE:settings};
+ assert.equal(shouldUpdate(env,new Date('2026-12-22T15:59:00Z')),false);
+ assert.equal(shouldUpdate(env,new Date('2026-12-22T16:07:00Z')),true);
+ assert.equal(shouldUpdate(env,new Date('2026-12-22T16:22:00Z'),'2026-12-22T16:08:00Z'),false);
+ assert.equal(shouldUpdate(env,new Date('2027-06-22T15:07:00Z')),true);
+ assert.equal(shouldUpdate(env,new Date('2026-12-23T16:07:00Z')),false);
+});
+test('release schedule does not repeat during the same check hour',()=>{
+ assert.equal(shouldUpdate({},new Date('2026-12-22T08:37:00Z'),'2026-12-22T08:09:00Z'),false);
+});

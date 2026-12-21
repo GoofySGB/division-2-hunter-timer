@@ -1,3 +1,4 @@
+import {cleanEventMasks} from './event-masks.js';
 import {cleanSeasonTasks} from './seasonal-progress.js';
 import {MANHUNTS} from './manhunt-data.js?v=1';
 import {HUNTS,MAPS} from './data.js?v=2';
@@ -18,6 +19,7 @@ export function cleanProgress(value){
    if(Array.isArray(w)&&w.length===2&&w.every(n=>Number.isInteger(n)&&n>=0&&n<1440)&&w[0]!==w[1])result.overrides[key]=[...w];
   }
  }if(value.seasonTasks)result.seasonTasks=cleanSeasonTasks(value.seasonTasks);
+ if(value.eventMasks)result.eventMasks=cleanEventMasks(value.eventMasks);
  return result;
 }
 
