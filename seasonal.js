@@ -33,7 +33,7 @@ async function refresh(){
  if(loading)return;loading=true;$('refreshIntel').disabled=true;
  try{const response=await fetch('data/live-intel.json',{cache:'no-store'});if(!response.ok)throw new Error('Unavailable');data=validateIntel(await response.json());render();
  const stamp=data.lastCheckedAt?new Date(data.lastCheckedAt):null,stale=stamp&&Date.now()-stamp.getTime()>48*3600000;
- $('intelStatus').textContent=(stale?'Update checks are delayed. Last successful check: ':'Guide last checked: ')+(stamp?stamp.toLocaleString():'Not yet checked')+'. New published weeks appear automatically; your checks are kept.';
+ $('intelStatus').textContent=(stale?'Update checks are delayed. Last successful check: ':'Updates last checked: ')+(stamp?stamp.toLocaleString():'Not yet checked')+'. New published weeks appear automatically; your checks are kept.';
  }catch{$('intelStatus').textContent=data?'Could not check for updates. Keeping the last loaded guide and your progress.':'The weekly guide could not load. Your saved progress is safe. Try Check for updates.'}
  finally{loading=false;$('refreshIntel').disabled=false}
 }
