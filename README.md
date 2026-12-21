@@ -61,3 +61,5 @@ Phone wake-lock recovery: bounded retries after an unexpected release, retries a
 The Manhunt masks tab lists four replayable legacy-finale Hunter rewards: Deceit (Coney Island / Schaeffer), Freedom (Stranded Tanker / Kelso), Wolves (Roosevelt Island / Kelso, Master), and Ruin (United Ironworks / Anderson, Master with a hidden trigger). Their availability depends on mission access and difficulty, rather than day/night time. Card walkthroughs cite their own sources. The Drífa notice distinguishes the limited Polar Light event from legacy replay.
 
 All four completion checks use the existing per-browser collection, Undo, and backup/import. Freedom stays a single shared record. The overall collection is 43 unique masks across 34 encounters; existing map-completion checks continue to cover only their original map lists. No unverified mission map pins or new mask images are invented.
+
+Manhunt cards include local mask renders for Deceit, Freedom, Wolves, and Ruin, using the shared thumbnail component. Source records and SHD Intel / Ubisoft attribution match the main checklist.

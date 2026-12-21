@@ -8,7 +8,7 @@ const done=h=>h.masks.every(m=>completed[m]);
 const number=h=>HUNTS.filter(x=>x.map===h.map).findIndex(x=>x.id===h.id)+1;
 const make=(tag,text,cls)=>{const n=document.createElement(tag);if(text)n.textContent=text;if(cls)n.className=cls;return n};
 const mapColumn=document.querySelector('.map-column'),focusPanel=$('focus'),plannerLayout=document.querySelector('.hunt-layout'),locationsLayout=document.querySelector('.locations-layout');
-const tabNames=['planner','locations','activeHunt','manhunt'];
+const tabNames=['planner','locations','manhunt','activeHunt'];
 function showTab(mode){mode=mode===true?'locations':mode===false?'planner':mode;for(const name of tabNames){const on=name===mode;$(name+'Tab').setAttribute('aria-selected',String(on));$(name+'Tab').tabIndex=on?0:-1;$(name+'Panel').hidden=!on}
  if(mode==='activeHunt'){$('activeMapHost').append(mapColumn);$('activeFocusHost').append(focusPanel)}else{locationsLayout.prepend(mapColumn);plannerLayout.append(focusPanel)}sizeMap();}
 for(const name of tabNames){$(name+'Tab').onclick=()=>{if(name==='activeHunt'){document.dispatchEvent(new CustomEvent('hunter:track',{detail:trackedId}));return}showTab(name)};$(name+'Tab').addEventListener('keydown',e=>{if(!['ArrowLeft','ArrowRight','Home','End'].includes(e.key))return;e.preventDefault();const index=e.key==='Home'?0:e.key==='End'?tabNames.length-1:(tabNames.indexOf(name)+(e.key==='ArrowRight'?1:tabNames.length-1))%tabNames.length;$(tabNames[index]+'Tab').click();$(tabNames[index]+'Tab').focus()})}

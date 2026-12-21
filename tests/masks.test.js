@@ -2,9 +2,10 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
 import {HUNTS} from '../data.js';
+import {MANHUNTS} from '../manhunt-data.js';
 test('each listed mask has a distinct local WebP thumbnail and source record',()=>{
  const sources=JSON.parse(readFileSync(new URL('../assets/masks/sources.json',import.meta.url)));
- const masks=HUNTS.flatMap(h=>h.masks);assert.equal(sources.length,masks.length);
+ const masks=[...new Set([...HUNTS.flatMap(h=>h.masks),...MANHUNTS.map(h=>h.mask)])];assert.equal(sources.length,masks.length);
  for(const mask of masks){const source=sources.find(s=>s.mask===mask);assert.ok(source,mask);const bytes=readFileSync(new URL('../'+source.file,import.meta.url));assert.equal(bytes.toString('ascii',0,4),'RIFF');assert.equal(bytes.toString('ascii',8,12),'WEBP');assert.ok(bytes.length>1000)}
  assert.equal(new Set(sources.map(s=>s.source)).size,masks.length);
 });
