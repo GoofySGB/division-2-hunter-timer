@@ -1,4 +1,4 @@
-import {HUNTS,MAPS,SOURCES} from './data.js?v=2';
+import {HUNTS,MAPS,SOURCES} from './data.js?v=3';
 import {PINS,PIN_SOURCES} from './map-pins.js';
 const $=id=>document.getElementById(id);
 const regions={dc:['washington-dc','washington-dc'],ny:['lower-manhattan','new-york'],bk:['brooklyn','brooklyn'],cp:['central-park','upper-west-side']};

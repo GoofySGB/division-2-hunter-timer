@@ -1,7 +1,7 @@
 import {cleanEventMasks} from './event-masks.js';
 import {cleanSeasonTasks} from './seasonal-progress.js';
 import {MANHUNTS} from './manhunt-data.js?v=1';
-import {HUNTS,MAPS} from './data.js?v=2';
+import {HUNTS,MAPS} from './data.js?v=3';
 export const PROGRESS_KEY='division2-hunter-planner-v1';
 export function cleanProgress(value){
  if(!value||typeof value!=='object'||!value.collected||typeof value.collected!=='object'||Array.isArray(value.collected))throw new Error('Choose a Hunter Timer progress backup.');

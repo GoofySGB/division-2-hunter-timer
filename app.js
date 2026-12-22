@@ -1,9 +1,9 @@
 import {EVENT_MASKS,cleanEventMasks} from './event-masks.js';
 import {cleanSeasonTasks,validSeasonTaskId} from './seasonal-progress.js';
 import {MANHUNTS} from './manhunt-data.js?v=1';
-import {HUNTS,MAPS,SOURCES} from './data.js?v=2';
+import {HUNTS,MAPS,SOURCES} from './data.js?v=3';
 import {maskThumbnails} from './mask-thumbnails.js?v=2';
-import {createBackup,restoreBackup} from './progress.js?v=6';
+import {createBackup,restoreBackup} from './progress.js?v=7';
 import {calibrateClock} from './clock-calibration.mjs';
 import {validClock,snapshot,hhmm,duration,until,windowStatus,windowLabel,position} from './clock.js';
 const $=id=>document.getElementById(id),KEY='division2-hunter-planner-v1';

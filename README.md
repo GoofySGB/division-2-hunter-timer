@@ -99,3 +99,5 @@ The separate owner-private Hunter Admin Site provides task-name/instruction fiel
 Drífa now has a separate event-mask completion card under Manhunts, with a link to the Freeze timer and a saved check included in progress backups. Event dates are displayed separately from permanent Legacy rewards. No fixed spawn pin or spawn countdown is invented.
 
 Drífa’s event card uses the earned Drífa Unleashed Headgear render, verified against the boss-reward guide, rather than the premium-store headgear. Thumbnail filenames normalize accents so the Drífa label loads the ASCII `drifa.webp` asset consistently.
+
+December 22, 2026 review: expanded the existing Blacksmith route without changing its saved step ID. Any-time availability, the four pressure puzzles, arena lever and post-fight mask collection are cross-checked with [DJTICKLE](https://www.youtube.com/watch?v=XiCC9LsRYTg), [LividFray](https://www.youtube.com/watch?v=5uj1F3WMG4Q) and the [December 20 puzzle guide](https://cixgaming.com/articles/division-2-blacksmith-hunter-mask/). No unverified map pin was added. Scout 5 is already supplied by the healthy hosted guide importer.
