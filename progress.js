@@ -1,4 +1,4 @@
-import {cleanEventMasks} from './event-masks.js';
+import {cleanEventMasks} from './event-masks.js?v=2';
 import {cleanSeasonTasks} from './seasonal-progress.js';
 import {MANHUNTS} from './manhunt-data.js?v=1';
 import {HUNTS,MAPS} from './data.js?v=3';

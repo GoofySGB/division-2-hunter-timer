@@ -31,4 +31,4 @@ test('old backup files remain restorable and invalid tracking settings are remov
  assert.throws(()=>restoreBackup({app:'other',version:2,collected:{}}));
 });
 
-test('event mask progress survives backups independently from permanent masks',async()=>{const {createBackup,restoreBackup}=await import('../progress.js');const saved=restoreBackup(createBackup({collected:{},eventMasks:{'drifa-polar-light-2026':true,unknown:true}}));assert.deepEqual(saved.eventMasks,{'drifa-polar-light-2026':true});assert.deepEqual(saved.collected,{});});
+test('event mask progress survives backups independently from permanent masks',async()=>{const {createBackup,restoreBackup}=await import('../progress.js');const saved=restoreBackup(createBackup({collected:{},eventMasks:{'drifa-polar-light-2026':true,'hypothermia-polar-light-2026':true,unknown:true}}));assert.deepEqual(saved.eventMasks,{'drifa-polar-light-2026':true,'hypothermia-polar-light-2026':true});assert.deepEqual(saved.collected,{});});

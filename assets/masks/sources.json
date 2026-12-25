@@ -220,5 +220,12 @@
     "file": "assets/masks/drifa.webp",
     "page": "https://shd.gg/d2/skins/masks/drifa-unleashed-headgear",
     "rewardGuide": "https://cixgaming.com/articles/division-2-drifa-unleashed/"
+  },
+  {
+    "mask": "Hypothermia",
+    "source": "https://cdn.shd.gg/items/renders/skins/player_gear_mtx_y8s4_coldblooded_hunter_boss_drop_mask-fe18e2bb8c37.webp",
+    "file": "assets/masks/hypothermia.webp",
+    "page": "https://shd.gg/d2/skins/masks/hypothermia-mask",
+    "rewardGuide": "https://www.youtube.com/watch?v=vMa_JpqeO0A"
   }
 ]
